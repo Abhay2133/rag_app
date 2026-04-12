@@ -1,0 +1,35 @@
+scraper:
+  provider: trafilatura
+  sections:
+    - blog
+    - features
+    - use-case
+    - integrations
+
+chunker:
+  blog:
+    provider: semantic
+  features:
+    provider: fixed
+    chunk_size: 512
+    overlap: 50
+  use-case:
+    provider: fixed
+    chunk_size: 512
+    overlap: 50
+  integrations:
+    provider: semantic
+
+embedder:
+  provider: sentence-transformers
+  model: all-MiniLM-L6-v2
+
+vector_store:
+  provider: qdrant
+  host: qdrant
+  port: 6333
+  collection: formester
+  vector_size: 384
+
+generator:
+  provider: prompt-printer
