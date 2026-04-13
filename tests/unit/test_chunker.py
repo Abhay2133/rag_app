@@ -48,7 +48,12 @@ def test_fixed_chunker_indexes_increment():
 # --- SemanticChunker ---
 
 def test_semantic_chunker_splits_on_headings():
-    content = "# Intro\n\nSome intro text here that is long enough.\n\n## Features\n\nFeatures text is also long enough to count."
+    content = (
+        "# Intro\n\n"
+        "Some intro text here that is definitely long enough to pass the minimum length filter.\n\n"
+        "## Features\n\n"
+        "Features text is also definitely long enough to pass the minimum length filter too."
+    )
     chunks = SemanticChunker().chunk(_doc(content))
     assert len(chunks) >= 2
 
